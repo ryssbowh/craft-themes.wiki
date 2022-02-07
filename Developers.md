@@ -408,7 +408,7 @@ Each type of layout defines a `key` for templating, like so :
 - For a category group, volume, tag group or global set it will be their handle
 - For a custom layout, the handle of the layout
 
-Entry layouts are a special case, they will define more templates as they define two keys, {section} the handle of the section, and {entryType} the handle of the entry type.
+Entry layouts are a special case, they will define more templates as they define two keys, `{section}` the handle of the section, and `{entryType}` the handle of the entry type.
 
 ### Layouts
 
@@ -417,7 +417,7 @@ There are two ways to render layouts: regions or displays. The method `Layout::r
 Rendering the regions will call a special template defined by the theme in `ThemePlugin::getRegionsTemplate()`, by default this equals to `regions`.
 
 You can set any templates to your category groups and sections, if a layout matches for that request, the layout associated will be added to the variables. In your template you simply need to call `{{ layout.renderRegions()|raw }}`. The view mode for such a request is always the default one.  
-For convenience a default page template is defined in this plugin : `themed_page`, see [here](https://github.com/ryssbowh/craft-themes/blob/v3/src/templates/front/themed_page.twig), this template could be used in every section/category, and can be overriden.
+For convenience a default page template is defined in this plugin : `themed_page`, see [here](https://github.com/ryssbowh/craft-themes/blob/v3/src/templates/front/themed_page.twig), this template could be used in every section/category, and can be overridden.
 
 The available layouts templates will take this order (from most to less important) :
 ```
