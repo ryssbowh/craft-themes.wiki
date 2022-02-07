@@ -24,7 +24,7 @@ Be aware of the following rules regarding to install/uninstall themes :
 - Installing a theme will automatically install this plugin.
 - Installing a theme that extends another will automatically install that other theme.
 - Disabling a theme will disable all theme that extend from it.
-- Uninstalling a theme will permanently delete all its blocks/displays/layouts (Pro version only) :warning:
+- Uninstalling a theme will permanently delete all its blocks/displays/layouts (Pro edition only) :warning:
 - Switching from pro edition to lite edition will permanently delete all blocks/displays/layouts :warning:
 
 ## Themes
