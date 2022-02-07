@@ -1,6 +1,6 @@
 ## Installation
 
-- run `composer require ryssbowh/craft-themes:^3.0` and install plugin
+- run `composer require ryssbowh/craft-themes:^3.0`
 - Add the theme installer module to `config/app.php` :
 ```
 use Ryssbowh\CraftThemes\Installer;
@@ -12,6 +12,7 @@ return [
     'bootstrap' => ['theme-installer'],
 ];
 ```
+- Install plugin in control panel
 - Install/Create a theme
 - Add a rule in the settings to load a theme or set a default theme.
 - If you're using the Pro version, your Sections/Category group templates should extend or look like [themed_page](https://github.com/ryssbowh/craft-themes/blob/v3/src/templates/front/themed_page.twig) and render your theme's regions
