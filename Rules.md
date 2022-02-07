@@ -1,3 +1,5 @@
+### Defining rules
+
 Define rules in the settings to load the theme you want according to 4 parameters :
 - the current site
 - the current language
