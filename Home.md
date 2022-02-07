@@ -26,3 +26,12 @@ Custom layouts will have to be rendered manually in your templates.
 **View modes** define a set of displayers and options for a layout. Every Layout that can have view modes comes with a default one. This allows you to render an element differently in different parts of the page.
 
 This theme engine comes with default blocks and field/asset displayers, that might not fit your needs. To learn how to define new blocks, field and asset displayers, see the [developers readme](DEVELOPERS.md)
+
+### Caching
+
+There are several layers of caching in this plugin, which should all be enabled on production environments for faster execution :
+- Template resolution cache, helps loading the correct templates faster.
+- Eager loading cache, keep in cache view mode eager loading maps.
+- Rules cache, keeps in cache which theme to use for which url
+- Displayer cache, see below
+- [Block caching](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#caching)
