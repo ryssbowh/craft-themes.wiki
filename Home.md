@@ -92,7 +92,7 @@ Classes creation :
 `craft themes/create/file-displayer` : Creates a new file displayer for a theme  
 
 Scss :  
-`craft clear-caches/themes-scss-cache` : Clear inline (templates) scss cache
+`craft clear-caches/themes-scss-cache` : Clear inline (templates) scss cache  
 `craft themes/scss/compile theme-handle src-file dest-file` : Compile a scss file
 
 ## Caching
