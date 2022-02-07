@@ -118,4 +118,4 @@ If enabled in the settings (enabled by default) you will see some shortcuts (dis
 
 This plugin has an integrated Php Scss compiler allowing you to define scss asset bundles or compile scss directly in your templates.  
 The compiler has a builtin inheritance system, allowing you to import scss and reference asset files from parent themes.
-See the [Developers documentation](DEVELOPERS.md#scss-compiling) for usage.
+See the [Developers documentation](https://github.com/ryssbowh/craft-themes/wiki/Developers#scss-compiling) for usage.
