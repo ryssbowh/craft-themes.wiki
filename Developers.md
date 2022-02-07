@@ -797,7 +797,7 @@ use Ryssbowh\CraftThemes\scss\ScssAssetBundle;
 
 class FrontCssAssets extends ScssAssetBundle
 {
-    public $baseUrl = 'themes/my-theme';
+    public $baseUrl = '/themes/my-theme';
 
     public $theme = 'my-theme';
 
