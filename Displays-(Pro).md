@@ -86,3 +86,9 @@ Available displayers defined by the system :
 | XML        | Code            |                                               |
 
 Every file type will also have the displayer "Link to asset" available, with options label, new tab and download.
+
+### Caching
+
+Displayer caching is configured by the [Content block cache](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#content-block) if it's enabled, the html output of each displayers will be stored in cache for faster execution.
+
+Displayer caching uses Craft internal cache tagging system so cache will be automatically invalidated when displayers/fields/view modes are changed.
