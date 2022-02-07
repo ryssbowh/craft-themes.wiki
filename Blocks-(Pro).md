@@ -44,3 +44,5 @@ Block caching uses Craft internal cache tagging system so cache will be automati
 
 The content block is a special case, it will load on the page the displays defined for the associated layout, it should be present on every page.  
 :warning: Caching on this block should be done carefully as it will impact all displays. Setting the global strategy for example should be avoided entirely, or you would see the same content for every page.
+
+Setting no cache strategy to the content block will effectively disable the displayer cache.
