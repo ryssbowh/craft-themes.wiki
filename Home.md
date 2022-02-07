@@ -69,12 +69,12 @@ This theme engine comes with default blocks and field/asset displayers, that mig
 ## Console commands
 
 Caching:  
-`craft invalidate-tags/themes::blocks` : Clears all block cache  
+`craft invalidate-tags/themes::blocks` : Clears all block cache (Pro version)  
 `craft invalidate-tags/themes::rules` : Clears rules cache  
-`craft invalidate-tags/themes::displayers` : Clears displayers cache  
-`craft invalidate-tags/themes::eagerLoad` : Clears eager loading maps cache  
-`craft invalidate-tags/themes::templates` : Clears templates resolution cache  
-`craft themes/install` : Reinstall all themes data (layouts etc)
+`craft invalidate-tags/themes::displayers` : Clears displayers cache (Pro version)  
+`craft invalidate-tags/themes::eagerLoad` : Clears eager loading maps cache (Pro version)  
+`craft invalidate-tags/themes::templates` : Clears templates resolution cache (Pro version)  
+`craft themes/install` : Reinstall all themes data (layouts etc) (Pro version)
 
 Classes creation :  
 `craft themes/create/theme` : Creates a new theme  
@@ -90,11 +90,11 @@ Scss :
 ## Caching
 
 There are several layers of caching in this plugin, which should all be enabled on production environments for faster execution :
-- Template resolution cache, helps loading the correct templates faster.
-- Eager loading cache, keep in cache view mode eager loading maps.
+- Template resolution cache, helps loading the correct templates faster. (Pro version)
+- Eager loading cache, keep in cache view mode eager loading maps. (Pro version)
 - Rules cache, keeps in cache which theme to use for which url
-- [Displayer caching](https://github.com/ryssbowh/craft-themes/wiki/Displays-(Pro)#caching)
-- [Block caching](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#caching)
+- [Displayer caching](https://github.com/ryssbowh/craft-themes/wiki/Displays-(Pro)#caching) (Pro version)
+- [Block caching](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#caching) (Pro version)
 
 ## User Preferences (Pro)
 
