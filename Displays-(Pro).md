@@ -1,4 +1,4 @@
-### Displays/View modes
+### Displayers/View modes
 
 The menu item Theming -> display allows you to define new view modes for your layouts and select the displayers for your fields :
 
