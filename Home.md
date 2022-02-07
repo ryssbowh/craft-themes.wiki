@@ -1,10 +1,14 @@
-### Themes
+## Themes
 
 The Menu item Theming -> Themes displays the list of themes installed on the system and some shortcut links.
 
 ![](https://raw.githubusercontent.com/ryssbowh/craft-themes/v3/images/themes.png)
 
-### Basic notions
+### Partial themes
+
+A partial theme will not be available to select in the backend, but it can be inherited from. You will see them in the themes list, but won't be able to define blocks/displays for them.
+
+## Basic notions
 
 The building of a page is based on the notion of layouts, regions, blocks, view modes and displays (or groups of displays).
 
@@ -33,7 +37,7 @@ Custom layouts will have to be rendered manually in your templates.
 
 This theme engine comes with default blocks and field/asset displayers, that might not fit your needs. To learn how to define new blocks, field and asset displayers, see the [developers readme](DEVELOPERS.md)
 
-### Caching
+## Caching
 
 There are several layers of caching in this plugin, which should all be enabled on production environments for faster execution :
 - Template resolution cache, helps loading the correct templates faster.
@@ -41,3 +45,20 @@ There are several layers of caching in this plugin, which should all be enabled 
 - Rules cache, keeps in cache which theme to use for which url
 - [Displayer caching](https://github.com/ryssbowh/craft-themes/wiki/Displays-(Pro)#caching)
 - [Block caching](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#caching)
+
+## User Preferences (Pro)
+
+You'll find two new user preferences :
+- Show templates suggestions and available variables on the front end
+- Show some shortcuts on layouts for quick links to edit elements and layouts
+
+## Control Panel shortcuts (pro)
+
+If enabled in the settings (enabled by default) you will see some shortcuts (displays and blocks) on element edit pages (entries, users, assets, globals, categories) :
+
+![](https://raw.githubusercontent.com/ryssbowh/craft-themes/v3/images/cp-shortcuts.png)
+
+## Scss
+
+This plugin has an integrated Php Scss compiler allowing you to define scss asset bundles or compile scss directly in your templates.  
+See the [Developers documentation](DEVELOPERS.md#scss-compiling) for usage.
