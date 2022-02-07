@@ -1,6 +1,8 @@
-![](https://github.com/ryssbowh/craft-themes/blob/a508b401a65f4fb911e620fa07e752f7970162e9/images/blocks.png)
+### Defining blocks
 
-The Menu item Theming -> Blocks allows you to drag and drop blocks into the different regions of your Themes. 
+The Menu item Theming -> Blocks allows you to drag and drop blocks into the different regions of your Themes :
+
+![](https://github.com/ryssbowh/craft-themes/blob/a508b401a65f4fb911e620fa07e752f7970162e9/images/blocks.png)
 
 Define your blocks for the default layout, from which blocks will be pulled for every layout that doesn't have blocks defined. If you need a different set of blocks for other layouts, you can copy the current layout into another type of layout.
 
