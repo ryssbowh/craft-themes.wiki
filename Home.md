@@ -37,7 +37,7 @@ The Menu item Theming -> Themes displays the list of themes installed on the sys
 
 A partial theme will not be available to select in the backend, but it can be inherited from. You will see them in the themes list, but won't be able to define blocks/displays for them.
 
-## Basic notions
+## Basic notions (Pro)
 
 The building of a page is based on the notion of layouts, regions, blocks, view modes and displays (or groups of displays).
 
@@ -69,12 +69,12 @@ This theme engine comes with default blocks and field/asset displayers, that mig
 ## Console commands
 
 Caching:  
-`craft invalidate-tags/themes::blocks` : Clears all block cache (Pro version)  
+`craft invalidate-tags/themes::blocks` : Clears all block cache (Pro)  
 `craft invalidate-tags/themes::rules` : Clears rules cache  
-`craft invalidate-tags/themes::displayers` : Clears displayers cache (Pro version)  
-`craft invalidate-tags/themes::eagerLoad` : Clears eager loading maps cache (Pro version)  
-`craft invalidate-tags/themes::templates` : Clears templates resolution cache (Pro version)  
-`craft themes/install` : Reinstall all themes data (layouts etc) (Pro version)
+`craft invalidate-tags/themes::displayers` : Clears displayers cache (Pro)  
+`craft invalidate-tags/themes::eagerLoad` : Clears eager loading maps cache (Pro)  
+`craft invalidate-tags/themes::templates` : Clears templates resolution cache (Pro)  
+`craft themes/install` : Reinstall all themes data (layouts etc) (Pro)
 
 Classes creation :  
 `craft themes/create/theme` : Creates a new theme  
@@ -90,11 +90,11 @@ Scss :
 ## Caching
 
 There are several layers of caching in this plugin, which should all be enabled on production environments for faster execution :
-- Template resolution cache, helps loading the correct templates faster. (Pro version)
-- Eager loading cache, keep in cache view mode eager loading maps. (Pro version)
+- Template resolution cache, helps loading the correct templates faster. (Pro)
+- Eager loading cache, keep in cache view mode eager loading maps. (Pro)
 - Rules cache, keeps in cache which theme to use for which url
-- [Displayer caching](https://github.com/ryssbowh/craft-themes/wiki/Displays-(Pro)#caching) (Pro version)
-- [Block caching](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#caching) (Pro version)
+- [Displayer caching](https://github.com/ryssbowh/craft-themes/wiki/Displays-(Pro)#caching) (Pro)
+- [Block caching](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#caching) (Pro)
 
 ## User Preferences (Pro)
 
@@ -102,7 +102,7 @@ You'll find two new user preferences :
 - Show templates suggestions and available variables on the front end
 - Show some shortcuts on layouts for quick links to edit elements and layouts
 
-## Control Panel shortcuts (pro)
+## Control Panel shortcuts (Pro)
 
 If enabled in the settings (enabled by default) you will see some shortcuts (displays and blocks) on element edit pages (entries, users, assets, globals, categories) :
 
