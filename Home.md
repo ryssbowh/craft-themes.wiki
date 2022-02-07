@@ -66,6 +66,27 @@ Custom layouts will have to be rendered manually in your templates.
 
 This theme engine comes with default blocks and field/asset displayers, that might not fit your needs. To learn how to define new blocks, field and asset displayers, see the [developers readme](DEVELOPERS.md)
 
+## Console commands
+
+Caching:  
+`craft invalidate-tags/themes::blocks` : Clears all block cache  
+`craft invalidate-tags/themes::rules` : Clears rules cache  
+`craft invalidate-tags/themes::displayers` : Clears displayers cache  
+`craft invalidate-tags/themes::eagerLoad` : Clears eager loading maps cache  
+`craft invalidate-tags/themes::templates` : Clears templates resolution cache  
+`craft themes/install` : Reinstall all themes data (layouts etc)
+
+Classes creation :  
+`craft themes/create/theme` : Creates a new theme  
+`craft themes/create/block` : Creates a new block for a theme  
+`craft themes/create/block-provider` : Creates a new block provider class for a theme  
+`craft themes/create/field-displayer` : Creates a new field displayer for a theme  
+`craft themes/create/file-displayer` : Creates a new file displayer for a theme  
+
+Scss :  
+`craft clear-caches/themes-scss-cache` : Clear inline (templates) scss cache
+`craft themes/scss/compile theme-handle src-file dest-file` : Compile a scss file
+
 ## Caching
 
 There are several layers of caching in this plugin, which should all be enabled on production environments for faster execution :
