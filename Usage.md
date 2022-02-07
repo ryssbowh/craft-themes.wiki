@@ -174,7 +174,7 @@ Every file type will also have the displayer "Link to asset" available, with opt
 
 ### Caching
 
-Displayer caching is configured by the [Content block cache](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#content-block) if it's enabled, the html output of each displayers will be stored in cache for faster execution.
+Displayer caching is configured by the [Content block cache](#caching) if it's enabled, the html output of each displayers will be stored in cache for faster execution.
 
 Displayer caching uses Craft internal cache tagging system so cache will be automatically invalidated when displayers/fields/view modes are changed.
 
@@ -209,8 +209,10 @@ There are several layers of caching in this plugin, which should all be enabled 
 - Template resolution cache, helps loading the correct templates faster. (Pro)
 - Eager loading cache, keep in cache view mode eager loading maps. (Pro)
 - Rules cache, keeps in cache which theme to use for which url
-- [Displayer caching](https://github.com/ryssbowh/craft-themes/wiki/Displays-(Pro)#caching) (Pro)
-- [Block caching](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#caching) (Pro)
+- [Displayer caching](#caching-1) (Pro)
+- [Block caching](#caching) (Pro)
+
+Some basic initial tests show a reduction in execution time by 30% and database queries by 25% between a devMode site and a production mode site.
 
 ## User Preferences (Pro)
 
