@@ -1,0 +1,32 @@
+Welcome to the Craft themes wiki. This wiki applies to versions 3.x only. You can find some 2.x documentation [here](https://github.com/ryssbowh/craft-themes/blob/v3/README2.md) and 1.x [here](https://github.com/ryssbowh/craft-themes/blob/v3/README1.md)
+
+## Installation
+
+:warning: If upgrading from 2.x, please read the [breaking changes](https://github.com/ryssbowh/craft-themes/wiki/Developers#breaking-changes)
+
+- run `composer require ryssbowh/craft-themes:^3.0`
+- Add the theme installer module to `config/app.php` :
+```
+use Ryssbowh\CraftThemes\Installer;
+
+return [
+    'modules' => [
+        'theme-installer' => Installer::class
+    ],
+    'bootstrap' => ['theme-installer'],
+];
+```
+- Install plugin in control panel
+- Install/Create a theme
+- Add a rule in the settings to load a theme or set a default theme.
+- If you're using the Pro version, your Sections/Category group templates should extend or look like [themed_page](https://github.com/ryssbowh/craft-themes/blob/v3/src/templates/front/themed_page.twig) and render your theme's regions
+
+Be aware of the following rules regarding to install/uninstall themes :
+
+- Uninstalling this plugin will uninstall all themes.
+- Disabling this plugin will disable all themes.
+- Installing a theme will automatically install this plugin.
+- Installing a theme that extends another will automatically install that other theme.
+- Disabling a theme will disable all theme that extend from it.
+- Uninstalling a theme will permanently delete all its blocks/displays/layouts (Pro edition only) :warning:
+- Switching from pro edition to lite edition will permanently delete all blocks/displays/layouts :warning:
