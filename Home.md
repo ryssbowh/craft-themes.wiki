@@ -1,3 +1,31 @@
+## Installation
+
+- run `composer require ryssbowh/craft-themes:^3.0` and install plugin
+- Add the theme installer module to `config/app.php` :
+```
+use Ryssbowh\CraftThemes\Installer;
+
+return [
+    'modules' => [
+        'theme-installer' => Installer::class
+    ],
+    'bootstrap' => ['theme-installer'],
+];
+```
+- Install/Create a theme
+- Add a rule in the settings to load a theme or set a default theme.
+- If you're using the Pro version, your Sections/Category group templates should extend or look like [themed_page](https://github.com/ryssbowh/craft-themes/blob/v3/src/templates/front/themed_page.twig) and render your theme's regions
+
+Be aware of the following rules regarding to install/uninstall themes :
+
+- Uninstalling this plugin will uninstall all themes.
+- Disabling this plugin will disable all themes.
+- Installing a theme will automatically install this plugin.
+- Installing a theme that extends another will automatically install that other theme.
+- Disabling a theme will disable all theme that extend from it.
+- Uninstalling a theme will permanently delete all its blocks/displays/layouts (Pro version only) :warning:
+- Switching from pro edition to lite edition will permanently delete all blocks/displays/layouts :warning:
+
 ## Themes
 
 The Menu item Theming -> Themes displays the list of themes installed on the system and some shortcut links.
@@ -61,4 +89,5 @@ If enabled in the settings (enabled by default) you will see some shortcuts (dis
 ## Scss
 
 This plugin has an integrated Php Scss compiler allowing you to define scss asset bundles or compile scss directly in your templates.  
+The compiler has a builtin inheritance system, allowing you to import scss and reference asset files from parent themes.
 See the [Developers documentation](DEVELOPERS.md#scss-compiling) for usage.
