@@ -1,3 +1,5 @@
+Welcome to the Craft themes wiki. This wiki applies to versions 3.x only. You can find some 2.x documentation [here](https://github.com/ryssbowh/craft-themes/blob/v3/README2.md) and 1.x [here](https://github.com/ryssbowh/craft-themes/blob/v3/README1.md)
+
 ## Installation
 
 - run `composer require ryssbowh/craft-themes:^3.0`
