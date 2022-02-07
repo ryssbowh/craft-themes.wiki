@@ -6,7 +6,9 @@ The menu item Theming -> display allows you to define new view modes for your la
 
 Choose the theme (if you have several) on the top left hand side, the layout on the left menu, and the view mode tab.
 
-Displays/View modes will be saved in project config.
+Each displayers will have a different set of options to control the front end display.
+
+Displayers/View modes will be saved in project config.
 
 ### Groups
 
