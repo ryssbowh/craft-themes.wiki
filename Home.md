@@ -1,3 +1,9 @@
+### Themes
+
+The Menu item Theming -> Themes displays the list of themes installed on the system and some shortcut links.
+
+![](https://raw.githubusercontent.com/ryssbowh/craft-themes/v3/images/themes.png)
+
 ### Basic notions
 
 The building of a page is based on the notion of layouts, regions, blocks, view modes and displays (or groups of displays).
@@ -33,5 +39,5 @@ There are several layers of caching in this plugin, which should all be enabled 
 - Template resolution cache, helps loading the correct templates faster.
 - Eager loading cache, keep in cache view mode eager loading maps.
 - Rules cache, keeps in cache which theme to use for which url
-- Displayer cache, see below
+- [Displayer cache](https://github.com/ryssbowh/craft-themes/wiki/Displays-(Pro)#caching)
 - [Block caching](https://github.com/ryssbowh/craft-themes/wiki/Blocks-(Pro)#caching)
