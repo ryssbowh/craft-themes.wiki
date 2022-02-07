@@ -58,4 +58,4 @@ Custom layouts will have to be rendered manually in your templates.
 
 **View modes** define a set of displayers and options for a layout. Every Layout that can have view modes comes with a default one. This allows you to render an element differently in different parts of the page.
 
-This theme engine comes with default blocks and field/asset displayers, that might not fit your needs. To learn how to define new blocks, field and asset displayers, see the [developers readme](DEVELOPERS.md)
+This theme engine comes with default blocks and field/asset displayers, that might not fit your needs. To learn how to define new blocks, field and asset displayers, see the [developers wiki](https://github.com/ryssbowh/craft-themes/wiki/Developers)
