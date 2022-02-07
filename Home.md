@@ -66,6 +66,10 @@ Custom layouts will have to be rendered manually in your templates.
 
 This theme engine comes with default blocks and field/asset displayers, that might not fit your needs. To learn how to define new blocks, field and asset displayers, see the [developers readme](DEVELOPERS.md)
 
+## Reinstall data (Pro)
+
+If something looks off in the displays, you can always reinstall the themes data in the plugin settings. This will create missing fields/displayers for all themes and elements (entry types, category groups etc), and delete the orphans.
+
 ## Console commands
 
 Caching:  
