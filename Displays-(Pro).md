@@ -1,10 +1,12 @@
+### Displays/View modes
+
 The menu item Theming -> display allows you to define new view modes for your layouts and select the displayers for your fields :
 
 ![](https://raw.githubusercontent.com/ryssbowh/craft-themes/v3/images/displays.png)
 
 Choose the theme (if you have several) on the top left hand side, the layout on the left menu, and the view mode tab.
 
-Displays will be saved in project config.
+Displays/View modes will be saved in project config.
 
 ### Groups
 
