@@ -38,7 +38,7 @@ Define a partial theme with the method `isPartial(): bool` of the plugin class.
 
 ### Creating a new Theme
 
-Create a new plugin (following the Craft [documentation](https://craftcms.com/docs/3.x/extend/plugin-guide.html), its main class must extend `Ryssbowh\CraftThemes\base\ThemePlugin`.
+Create a new plugin (following the Craft [documentation](https://craftcms.com/docs/3.x/extend/plugin-guide.html)), its main class must extend `Ryssbowh\CraftThemes\base\ThemePlugin`.
 
 You could for example create a `themes` folder at the root, and add it as a composer repository by adding to the root `composer.json` :
 
@@ -118,7 +118,7 @@ And delete it :
 ```
 Themes::$plugin->layouts->deleteCustom($layout);
 ```
-To render the content block for a custom template, follow the block template precedence described below.
+To render the content block for a custom template, follow the block template precedence described [below](#templating-pro).
 
 ## Blocks (Pro)
 
@@ -237,7 +237,7 @@ Event::on(CpDisplayController::class, CpDisplayController::EVENT_REGISTER_ASSET_
 ```  
 Your javascript must respond to the event `register-fields-components` and add your component and clone function to the `event.detail` variable.
 
-Examples [here](vue/src/fields/main.js)
+Examples [here](https://github.com/ryssbowh/craft-themes/blob/v3/vue/src/fields/main.js)
 
 You may also need to modify displayers so that they can handle your field :
 
@@ -265,7 +265,7 @@ Displayers use [configurable options](#configurable-options).
 
 ## Modify default displayer
 
-Set the default displayer for a field
+Set the default displayer for a field:
 
 ```
 Event::on(Title::class, FieldDisplayerService::EVENT_DEFAULT_DISPLAYER, function (RegisterFieldDefaultDisplayerEvent $event) {
@@ -338,7 +338,7 @@ These are the allowed field types that must be referenced in the `field` attribu
 - fetchviewmode : fetch view modes for a layout type and current theme and an optional element. Displays a select
 - filedisplayers : File displayers options for each asset kind
 
-They all have different options, see [here](vue/src/forms)
+They all have different options, see [here](https://github.com/ryssbowh/craft-themes/tree/v3/vue/src/forms)
 
 You can add/remove/change options by responding to the options definitions event :
 
@@ -414,6 +414,8 @@ There are two ways to render layouts: regions or displays. The method `Layout::r
 Rendering the regions will call a special template defined by the theme in `ThemePlugin::getRegionsTemplate()`, by default this equals to `regions`.
 
 You can set any templates to your category groups and sections, if a layout matches for that request, the layout associated will be added to the variables. In your template you simply need to call `{{ layout.renderRegions()|raw }}`. The view mode for such a request is always the default one.
+
+For convenience a default page template is defined in this plugin : `themed_page`, see [here](https://github.com/ryssbowh/craft-themes/blob/v3/src/templates/front/themed_page.twig), this template could be used in every section/category, and can be overriden.
 
 The available templates will take this order (from most to less important) :
 
@@ -553,7 +555,7 @@ Event::on(ViewService::class, ViewService::BEFORE_RENDERING_ASSET, function (Ren
 
 ### Theme preferences (Pro)
 
-Each Theme can define default classes and attributes for each layout/block/field/file/group/region by defining a [preference class](src/base/ThemePreferences.php).  
+Each Theme can define default classes and attributes for each layout/block/field/file/group/region by defining a [preference class](https://github.com/ryssbowh/craft-themes/blob/v3/src/base/ThemePreferences.php).  
 To override the preferences for your theme, override the method `getPreferencesModel(): ThemePreferencesInterface` of its main class.
 
 ### Root templates folder
@@ -564,7 +566,7 @@ To override the preferences for your theme, override the method `getPreferencesM
 
 ## Eager loading (Pro)
 
-When a view mode is rendered the eager load map will be built to eager load every possible field on that view mode. The map will also contain nested view modes fields (displayers that render other layout/view mode) and assets transforms. This map will be stored in cache.  
+When a view mode is rendered the eager load map will be built to eager load every possible field on that view mode. The map will also contain nested view modes fields (displayers that render other layouts/view modes) and assets transforms. This map will be stored in cache.  
 
 The cache is enabled when devMode is off and can be cleared with the following command : `./craft invalidate-tags/themes::eagerLoad`, it will be automatically cleared for the relevant view modes when anything is changed in them.
 
@@ -614,10 +616,6 @@ And 4 that are not used by the system, but could be useful if you're using a too
 `@themesWeb` : Web url for themes, equivalent to `@web/themes`  
 `@themeWebPath` : Web directory for current theme. This is not set if no theme is set.  
 `@themeWeb` : Web url for the current theme. This is not set if no theme is set.
-
-## Reinstall data (Pro)
-
-If something looks off in the displays, you can always reinstall the themes data in the plugin settings. This will create missing fields/displayers for all themes and elements (entry types, category groups etc), and delete the orphans.
 
 ## Caching
 
@@ -768,7 +766,7 @@ class FrontCssAssets extends ScssAssetBundle
     }
 
     /**
-     * Optionally change the compiler, the default one will be used otherwise
+     * Optionally change the compiler, the default one (defined by your theme) will be used otherwise
      */
     protected function getCompiler(): Compiler
     {
@@ -790,7 +788,7 @@ Example :
     
     h1 a::after { 
       content: "";
-      background: center/contain no-repeat url(../../assets/images/favicon.png);
+      background: center/contain no-repeat url(../../assets/images/image.png);
     }
 {% endscss %}
 ```
@@ -818,7 +816,7 @@ Use the `force` option to force the compiling.
     
     h1 a::after { 
       content: "";
-      background: center/contain no-repeat url(../../assets/images/favicon.png);
+      background: center/contain no-repeat url(../../assets/images/image.png);
     }
 {% endscss %}
 
@@ -827,7 +825,7 @@ Use the `force` option to force the compiling.
 {% scss file "../../assets/src/scss/components/main.scss" force %}
 ```
 
-Use the `with options {}` to overridde some compiler options :
+Use the `with options {}` to override some compiler options :
 
 ```
 {% scss with options {style: 'compressed'} %}
@@ -844,7 +842,7 @@ Use the `with options {}` to overridde some compiler options :
 {% scss file "../../assets/src/scss/components/main.scss" with options {style: 'expanded'} %}
 ```
 
-Note that the compiler options `publicFolder` and `fileName` will have no effect as they will be overridden.
+Note that changing the compiler options `publicFolder` and `fileName` will have no effect as they will be overridden.
 
 ### Command line
 
