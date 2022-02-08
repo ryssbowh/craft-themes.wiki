@@ -107,9 +107,14 @@ You can add a custom layout programmatically by doing :
 $layout = Themes::$plugin->layouts->createCustom([
     'name' => 'My Layout',
     'elementUid' => 'handle',
-    'themeHandle' => 'theme-handle'
+    'themeHandle' => 'theme-handle',
+    'hasBlocks' => true,
 ]);
+$layout->blocks = $blocks;
 Themes::$plugin->layouts->save($layout);
+//Or copy an existing one
+$defaultLayout = Themes::$plugin->layouts->getDefault('theme-handle');
+$layout = Themes::$plugin->layouts->copyIntoCustom($defaultLayout, 'name', 'handle');
 ```
 Render it :
 ```
