@@ -212,8 +212,6 @@ There are several layers of caching in this plugin, which should all be enabled 
 - [Displayer caching](#caching-1) (Pro)
 - [Block caching](#caching) (Pro)
 
-Some basic initial tests show a reduction in execution time by 30% and database queries by 25% between a devMode site and a production mode site.
-
 ## User Preferences (Pro)
 
 You'll find two new user preferences :
