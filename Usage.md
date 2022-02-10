@@ -61,6 +61,8 @@ This plugins comes with the following type of blocks :
 
 Blocks will be included in the project config, but for the blocks that reference an element the information will not be saved in the project config (because elements are different from an environment to another), those are : Entry, Category and User. Those blocks will need to be resaved in the new environment they are deployed to, to reference the correct element.
 
+:warning: This can be a problem on some setups as it will create project config changes that might be irrelevant from an environment to another. There is no solution for that yet, but you could avoid using such blocks and use a template block instead where you fetch and display what you need.
+
 ### Caching
 
 You can choose a cache strategy for each block which defines how the block is cached. This plugin comes with 3 strategies :
