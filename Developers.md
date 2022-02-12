@@ -41,7 +41,7 @@ Define a partial theme with the method `isPartial(): bool` of the plugin class.
 ### Regions
 
 Regions are defined in the `defineRegions(): array` method of the themes, by default this returns `null` which means the regions will be inherited from the parent theme.  
-The must return this structure :
+The method must return this structure :
 ```
 [
     [
