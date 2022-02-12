@@ -60,8 +60,7 @@ Where `width` will be used to render the region in the control panel blocks page
 
 ### Creating a new Theme
 
-Create a new plugin (following the Craft [documentation](https://craftcms.com/docs/3.x/extend/plugin-guide.html)), its main class must extend `Ryssbowh\CraftThemes\base\ThemePlugin`.  
-Or you could use the creator command: `craft themes/create/theme name handle [namespace] [className] [folder=themes]`
+Create a new plugin (following the Craft [documentation](https://craftcms.com/docs/3.x/extend/plugin-guide.html)), its main class must extend `Ryssbowh\CraftThemes\base\ThemePlugin`.
 
 You could for example create a `themes` folder at the root, and add it as a composer repository by adding to the root `composer.json` :
 
@@ -76,6 +75,7 @@ You could for example create a `themes` folder at the root, and add it as a comp
     }
 ]
 ```
+Or you could use the creator command: `craft themes/create/theme name handle [namespace] [className] [folder=themes]`. You would still need to modify your root `composer.json` to reference the `folder` passed to that command.
 
 You can then require your theme as any other package.  
 
