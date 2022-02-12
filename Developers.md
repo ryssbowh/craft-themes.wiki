@@ -420,7 +420,7 @@ The following variables mentioned in folder structures are defined as :
 
 The mentionned `key` variable is defined as such :
 - For a user: `user`
-- For a category/volume/tag/global layout it will be the handle of the associated category/volume/tag/global set
+- For a category/volume/tag/global layout it will be the handle of the associated category group/volume/tag group/global set
 - For a custom layout, the handle of the layout
 
 **Rendering layouts (displays mode):**
