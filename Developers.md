@@ -396,7 +396,7 @@ Event::on(AssetLinkOptions::class, AssetLinkOptions::EVENT_DEFINE_RULES, functio
 }
 ```
 :warning: Options definitions must not fetch layouts/displays/view modes from database, or the installation may fail.  
-:warning: Changing options may break the displayer and its rendering
+:warning: Changing an renderable object (displayer, block etc) options may break its rendering, generally if you modify such options it's safe to assume that you'd also need to write a template for it
 
 ### New Vue component
 
