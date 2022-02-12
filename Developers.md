@@ -38,6 +38,10 @@ This inheritance can be disabled with the property `$inheritsAssets` of your the
 
 Define a partial theme with the method `isPartial(): bool` of the plugin class.
 
+### Regions
+
+Regions are defined in the `defineRegions(): array` method of the themes, by default this returns `null` which means the regions will be inherited from the parent theme.
+
 ### Creating a new Theme
 
 Create a new plugin (following the Craft [documentation](https://craftcms.com/docs/3.x/extend/plugin-guide.html)), its main class must extend `Ryssbowh\CraftThemes\base\ThemePlugin`.
@@ -128,7 +132,7 @@ To render the content block for a custom template, follow the block template pre
 
 ## Blocks (Pro)
 
-Blocks are provided by a block provider, each provider can define several blocks. This plugin comes with two providers : `System` and `Forms`.
+Blocks are provided by a block provider, each provider can define several blocks. This plugin comes with two providers : `System` and `Forms`.  
 
 ### Registering a new provider
 
@@ -164,6 +168,8 @@ You can override the `getOptionsModel` method to define more options.
 Validating your options and saving them will be handled automatically, as long as you have defined rules in your block options class.
 
 Blocks use [configurable options](#configurable-options).
+
+:warning: Blocks handles can only contain letters, numbers and hyphens.
 
 ### Creating/Deleting blocks programmatically
 
@@ -257,6 +263,8 @@ Event::on(UrlLink::class, FieldDisplayerService::EVENT_REGISTER_FIELD_TARGETS, f
 
 ### Define a new displayer
 
+:warning: Displayers handles can only contain letters, numbers and hyphens.
+
 Register your displayer by listening to the event :
 
 ```
@@ -293,6 +301,8 @@ When outputing a date value in templates, you can use the `format_datetime` filt
 ## File displayers (Pro)
 
 A file displayer defines how an asset file is rendered on the front end. Each displayer can handle one or several asset kinds.
+
+:warning: Displayers handles can only contain letters, numbers and hyphens.
 
 ### Define a new displayer
 
