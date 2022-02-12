@@ -40,7 +40,23 @@ Define a partial theme with the method `isPartial(): bool` of the plugin class.
 
 ### Regions
 
-Regions are defined in the `defineRegions(): array` method of the themes, by default this returns `null` which means the regions will be inherited from the parent theme.
+Regions are defined in the `defineRegions(): array` method of the themes, by default this returns `null` which means the regions will be inherited from the parent theme.  
+The must return this structure :
+```
+[
+    [
+        'handle' => 'region1-handle',
+        'name' => 'Region 1',
+        'width' => '100%'
+    ],
+    [
+        'handle' => 'region2-handle',
+        'name' => 'Region 2',
+        'width' => '100%'
+    ]
+]
+```
+Where `width` will be used to render the region in the control panel blocks page.
 
 ### Creating a new Theme
 
