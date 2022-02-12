@@ -410,17 +410,17 @@ Rendering the regions will call a special template defined by the theme in `Them
 You can set any templates to your category groups and sections, if a layout matches for that request, the layout associated will be added to the variables. In your template you simply need to call `{{ layout.renderRegions()|raw }}`. The view mode for such a request is always the default one.  
 For convenience a default page template is defined in this plugin : `themed_page`, see [here](https://github.com/ryssbowh/craft-themes/blob/v3/src/templates/front/themed_page.twig), this template could be used in every section/category, and can be overridden.
 
-Each element of the page (layouts, regions, blocks, field and file displayers) templates can be overridden by your themes using a specific folder structure described below that allows much granularity.  
+Each element of the page (layouts, regions, blocks, field and file displayers) templates can be overridden by your themes using a specific folder structure that allows much granularity. These folder structures are defined below, they are ordered from most to less specific where the most specific will be loaded first if found.
 
 The following variables mentioned in folder structures are defined as :
-- `{type}`: The layout type
+- `{type}`: The layout type, `user`, `tag`, `category`, `global`, `entry`, `volume` or `custom`
 - `{viewMode}`: The rendered view mode's handle
 
 ### User/Tag/Volume/Global/Category/Custom layouts
 
-Each type of layout defines a `key` for templating, like so :
+The mentionned `key` variable is defined as such :
 - For a user: `user`
-- For a category group, volume, tag group or global set it will be their handle
+- For a category/volume/tag/global layout it will be the handle of the associated category/volume/tag/global set
 - For a custom layout, the handle of the layout
 
 **Rendering layouts (displays mode):**
