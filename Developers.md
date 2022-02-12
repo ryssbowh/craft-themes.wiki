@@ -401,54 +401,36 @@ name: String
 
 ## Templating (Pro)
 
-Templates are inherited, so if you call a template that isn't defined in your theme but exist in a parent theme, the parent template will be loaded.
+Templates are inherited, so if you call a template that isn't defined in your theme but exist in a parent theme, the parent template will be loaded.  
+Each theme defines a templates folder in its `getTemplatesFolder()` method which is relative to the theme base path. By default this equals to `templates`.
 
-Each element of the page (layouts, regions, blocks, field and file displayers) templates can be overriden by your themes using a specific folder structure that allows much granularity.
-
-### Layout keys
-
-Each type of layout defines a `key` for templating, like so :
-- For a user : `user`
-- For a category group, volume, tag group or global set it will be their handle
-- For a custom layout, the handle of the layout
-
-Entry layouts are a special case, they will define more templates as they define two keys, `{section}` the handle of the section, and `{entryType}` the handle of the entry type.
-
-### Layouts
-
-There are two ways to render layouts: regions or displays. The method `Layout::render(Element $element, string $viewMode)` will render the displays, the other `$layout->renderRegions()` the regions.
-
+There are two ways to render layouts: regions or displays. The method `Layout::render(Element $element, string $viewMode)` will render the displays, the other `$layout->renderRegions()` the regions.  
 Rendering the regions will call a special template defined by the theme in `ThemePlugin::getRegionsTemplate()`, by default this equals to `regions`.
 
 You can set any templates to your category groups and sections, if a layout matches for that request, the layout associated will be added to the variables. In your template you simply need to call `{{ layout.renderRegions()|raw }}`. The view mode for such a request is always the default one.  
 For convenience a default page template is defined in this plugin : `themed_page`, see [here](https://github.com/ryssbowh/craft-themes/blob/v3/src/templates/front/themed_page.twig), this template could be used in every section/category, and can be overridden.
 
-The available layouts templates will take this order (from most to less important) :
+Each element of the page (layouts, regions, blocks, field and file displayers) templates can be overridden by your themes using a specific folder structure described below that allows much granularity.  
+
+The following variables mentioned in folder structures are defined as :
+- `{type}`: The layout type
+- `{viewMode}`: The rendered view mode's handle
+
+### User/Tag/Volume/Global/Category/Custom layouts
+
+Each type of layout defines a `key` for templating, like so :
+- For a user: `user`
+- For a category group, volume, tag group or global set it will be their handle
+- For a custom layout, the handle of the layout
+
+**Rendering layouts (displays mode):**
 ```
 layouts/{type}_{key}_{viewMode}.twig
 layouts/{type}_{key}.twig
 layouts/{type}.twig
 layouts/layout.twig
 ```
-And the entry layouts special case:
-```
-layouts/{type}_{section}-{entryType}_{viewMode}.twig
-layouts/{type}_{section}_{viewMode}.twig
-layouts/{type}_{section}-{entryType}.twig
-layouts/{type}_{section}.twig
-layouts/{type}.twig
-layouts/layout.twig
-```
-Where:
-- `{key}`: The layout's templating key
-- `{section}`: Section's handle
-- `{entryType}`: Entry type's handle
-- `{type}`: The layout type
-- `{viewMode}`: The rendered view mode's handle
-
-### Regions
-
-The available templates will take this order:
+**Rendering regions:**
 ```
 regions/{type}_{key}_region-{handle}.twig
 regions/{type}_{key}_region.twig
@@ -457,44 +439,19 @@ regions/{type}_region.twig
 regions/region-{handle}.twig
 regions/region.twig
 ```
-And the special entry layouts case:
-```
-regions/{type}_{section}-{entryType}_region-{handle}.twig
-regions/{type}_{section}_region-{handle}.twig
-regions/{type}_{section}-{entryType}_region.twig
-regions/{type}_{section}_region.twig
-regions/{type}_region-{handle}.twig
-regions/{type}_region.twig
-regions/region-{handle}.twig
-regions/region.twig
-```
-Where `{handle}` is the handle of the region.
+Where `{handle}` is the region's handle
 
-### Blocks
-
-The available templates will take this order:
+**Rendering blocks:**
 ```
 blocks/{type}_{key}_{region}_{handle}.twig
 blocks/{type}_{key}_{handle}.twig
 blocks/{type}_{handle}.twig
 blocks/{handle}.twig
 ```
-And the special entry layouts case:
-```
-blocks/{type}_{section}-{entryType}_{region}_{handle}.twig
-blocks/{type}_{section}_{region}_{handle}.twig
-blocks/{type}_{section}-{entryType}_{handle}.twig
-blocks/{type}_{section}_{handle}.twig
-blocks/{type}_{handle}.twig
-blocks/{handle}.twig
-```
-Where:
-- `{region}` is the handle of the region the block is in.  
-- `{handle}` is the machine name of the block. A block `latestBlogs` of a provider `system` will be `system-latestBlogs`
+Where `{handle}` is the machine name of the block. A block `latestBlogs` of a provider `system` will be `system-latestBlogs`  
+Where `{region}` is the handle of the region the block is in
 
-### Fields
-
-The available templates will take this order:
+**Rendering fields:**
 ```
 fields/{type}_{key}_{viewMode}_{displayer}_{field}.twig
 fields/{type}_{key}_{viewMode}_{displayer}.twig
@@ -505,7 +462,75 @@ fields/{type}_{displayer}.twig
 fields/{displayer}_{field}.twig
 fields/{displayer}.twig
 ```
-And the special entry layouts case:
+Where `{displayer}` is the handle of the field displayer.  
+Where `{field}` is the handle of the field.
+
+**Rendering files:**
+```
+files/{type}_{key}_{viewMode}_{displayer}_{field}.twig
+files/{type}_{key}_{viewMode}_{displayer}.twig
+files/{type}_{key}_{displayer}_{field}.twig
+files/{type}_{key}_{displayer}.twig
+files/{type}_{displayer}_{field}.twig
+files/{type}_{displayer}.twig
+files/{displayer}_{field}.twig
+files/{displayer}.twig
+```
+Where `{displayer}` is the handle of the file displayer.  
+Where `{field}` is the handle of the field.  
+
+**Rendering groups:**
+```
+groups/{type}_{key}_{viewMode}_group-{handle}.twig
+groups/{type}_{key}_{viewMode}_group.twig
+groups/{type}_{key}_group-{handle}.twig
+groups/{type}_{key}_group.twig
+groups/{type}_group-{handle}.twig
+groups/{type}_group.twig
+groups/group-{handle}.twig
+groups/group.twig
+```
+Where `{handle}` is the group's handle.
+
+### Entry layouts
+
+Entry layouts are a special case, they will define more templates as they define two keys, `{section}` the handle of the section, and `{entryType}` the handle of the entry type.
+
+**Rendering layouts (displays mode):**
+```
+layouts/{type}_{section}-{entryType}_{viewMode}.twig
+layouts/{type}_{section}_{viewMode}.twig
+layouts/{type}_{section}-{entryType}.twig
+layouts/{type}_{section}.twig
+layouts/{type}.twig
+layouts/layout.twig
+```
+**Rendering regions:**
+```
+regions/{type}_{section}-{entryType}_region-{handle}.twig
+regions/{type}_{section}_region-{handle}.twig
+regions/{type}_{section}-{entryType}_region.twig
+regions/{type}_{section}_region.twig
+regions/{type}_region-{handle}.twig
+regions/{type}_region.twig
+regions/region-{handle}.twig
+regions/region.twig
+```
+Where `{handle}` is the region's handle
+
+**Rendering blocks:**
+```
+blocks/{type}_{section}-{entryType}_{region}_{handle}.twig
+blocks/{type}_{section}_{region}_{handle}.twig
+blocks/{type}_{section}-{entryType}_{handle}.twig
+blocks/{type}_{section}_{handle}.twig
+blocks/{type}_{handle}.twig
+blocks/{handle}.twig
+```
+Where `{handle}` is the machine name of the block. A block `latestBlogs` of a provider `system` will be `system-latestBlogs`  
+Where `{region}` is the handle of the region the block is in
+
+**Rendering fields:**
 ```
 fields/{type}_{section}-{entryType}_{viewMode}_{displayer}_{field}.twig
 fields/{type}_{section}_{viewMode}_{displayer}_{field}.twig
@@ -523,20 +548,25 @@ fields/{displayer}.twig
 Where `{displayer}` is the handle of the field displayer.  
 Where `{field}` is the handle of the field.
 
-### Groups
+**Rendering files:**
+```
+files/{type}_{section}-{entryType}_{viewMode}_{displayer}_{field}.twig
+files/{type}_{section}_{viewMode}_{displayer}_{field}.twig
+files/{type}_{section}-{entryType}_{viewMode}_{displayer}.twig
+files/{type}_{section}_{viewMode}_{displayer}.twig
+files/{type}_{section}-{entryType}_{displayer}_{field}.twig
+files/{type}_{section}_{displayer}_{field}.twig
+files/{type}_{section}-{entryType}_{displayer}.twig
+files/{type}_{section}_{displayer}.twig
+files/{type}_{displayer}_{field}.twig
+files/{type}_{displayer}.twig
+files/{displayer}_{field}.twig
+files/{displayer}.twig
+```
+Where `{displayer}` is the handle of the file displayer.  
+Where `{field}` is the handle of the field.
 
-The available templates will take this order:
-```
-groups/{type}_{key}_{viewMode}_group-{handle}.twig
-groups/{type}_{key}_{viewMode}_group.twig
-groups/{type}_{key}_group-{handle}.twig
-groups/{type}_{key}_group.twig
-groups/{type}_group-{handle}.twig
-groups/{type}_group.twig
-groups/group-{handle}.twig
-groups/group.twig
-```
-And the special entry layouts case:
+**Rendering groups:**
 ```
 groups/{type}_{section}-{entryType}_{viewMode}_group-{handle}.twig
 groups/{type}_{section}_{viewMode}_group-{handle}.twig
@@ -552,39 +582,6 @@ groups/group-{handle}.twig
 groups/group.twig
 ```
 Where `{handle}` is the group's handle.  
-
-### Files
-
-The available templates will take this order:
-```
-files/{type}_{key}_{viewMode}_{displayer}_{field}.twig
-files/{type}_{key}_{viewMode}_{displayer}.twig
-files/{type}_{key}_{displayer}_{field}.twig
-files/{type}_{key}_{displayer}.twig
-files/{type}_{displayer}_{field}.twig
-files/{type}_{displayer}.twig
-files/{displayer}_{field}.twig
-files/{displayer}.twig
-```
-And the special entry layouts case:
-```
-files/{type}_{section}-{entryType}_{viewMode}_{displayer}_{field}.twig
-files/{type}_{section}_{viewMode}_{displayer}_{field}.twig
-files/{type}_{section}-{entryType}_{viewMode}_{displayer}.twig
-files/{type}_{section}_{viewMode}_{displayer}.twig
-files/{type}_{section}-{entryType}_{displayer}_{field}.twig
-files/{type}_{section}_{displayer}_{field}.twig
-files/{type}_{section}-{entryType}_{displayer}.twig
-files/{type}_{section}_{displayer}.twig
-files/{type}_{displayer}_{field}.twig
-files/{type}_{displayer}.twig
-files/{displayer}_{field}.twig
-files/{displayer}.twig
-```
-
-Where:
-- `{displayer}` is the handle of the file displayer.  
-- `{field}` is the handle of the field.  
 
 ### Events
 
