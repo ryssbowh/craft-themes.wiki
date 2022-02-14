@@ -37,3 +37,7 @@ Be aware of the following rules regarding to install/uninstall themes :
 - Requires Craft 3.7 (3.5 and 3.6 support is dropped due to issues that won't be fixed on those versions)
 - Requires PHP 7.3 or higher
 - Requires PHP Intl extension
+
+## Example of themes
+
+- [Bootstrap theme](https://github.com/ryssbowh/bootstrap-theme)
