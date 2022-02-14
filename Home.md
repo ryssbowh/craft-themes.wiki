@@ -40,4 +40,6 @@ Be aware of the following rules regarding to install/uninstall themes :
 
 ## Example of themes
 
+_Contact us if you'd like to list your themes here_
+
 - [Bootstrap theme](https://github.com/ryssbowh/bootstrap-theme)
