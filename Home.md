@@ -2,7 +2,7 @@ Welcome to the Craft themes wiki. This wiki applies to versions 3.x only. You ca
 
 ## Installation
 
-:warning: If upgrading from 2.x, please read the [breaking changes](https://github.com/ryssbowh/craft-themes/wiki/Developers#breaking-changes)
+:warning: If upgrading from 2.x, please read the breaking changes [below](#update-from-2x-breaking-changes)
 
 - run `composer require ryssbowh/craft-themes:^3.0`
 - Add the theme installer module to `config/app.php` :
