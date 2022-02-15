@@ -110,7 +110,7 @@ The content block is a special case, it will load on the page the displays defin
 
 Setting no cache strategy to the content block will effectively disable the displayer cache.
 
-### Displays (Pro)
+## Displays (Pro)
 
 The menu item Theming -> display allows you to define new view modes for your layouts and select the displayers for your fields :
 
