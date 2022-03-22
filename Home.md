@@ -5,17 +5,6 @@ Welcome to the Craft themes wiki. This wiki applies to versions 3.x only. You ca
 :warning: If upgrading from 2.x, please read the breaking changes [below](#update-from-2x-breaking-changes)
 
 - run `composer require ryssbowh/craft-themes:^3.0`
-- Add the theme installer module to `config/app.php` :
-```
-use Ryssbowh\CraftThemes\Installer;
-
-return [
-    'modules' => [
-        'theme-installer' => Installer::class
-    ],
-    'bootstrap' => ['theme-installer'],
-];
-```
 - Install plugin in control panel
 - Install/Create a theme
 - Add a rule in the settings to load a theme or set a default theme.
@@ -25,7 +14,7 @@ Be aware of the following rules regarding to install/uninstall themes :
 
 - Uninstalling this plugin will uninstall all themes.
 - Disabling this plugin will disable all themes.
-- Installing a theme will automatically install this plugin.
+- Installing a theme will <del>automatically install this plugin</del> fail if this plugin is not installed (3.1.0).
 - Installing a theme that extends another will automatically install that other theme.
 - Disabling a theme will disable all theme that extend from it.
 - Uninstalling a theme will permanently delete all its blocks/displays/layouts (Pro edition only) :warning:
