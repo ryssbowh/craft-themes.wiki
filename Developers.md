@@ -145,15 +145,11 @@ Themes::$plugin->layouts->deleteCustom($layout);
 ```
 To render the content block for a custom template, follow the block template precedence described [below](#templating-pro).
 
-## Blocks (Pro)
-
-Blocks are provided by a block provider, each provider can define several blocks. This plugin comes with two providers : `System` and `Forms`.
-
-### Define new layout types
+### Define new layouts
 
 This was added in 3.1.0.
 
-You can define new layouts by responding to the following event :
+You can define new layout types by responding to the following event which registers a new type asociated to a class :
 
 ```
 Event::on(LayoutService::class, LayoutService::EVENT_REGISTER_TYPES, function (RegisterLayoutTypesEvent $e) {
@@ -172,6 +168,10 @@ Event::on(LayoutService::class, LayoutService::EVENT_AVAILABLE_LAYOUTS, function
     $e->layouts[] = $layout;
 });
 ```
+
+## Blocks (Pro)
+
+Blocks are provided by a block provider, each provider can define several blocks. This plugin comes with two providers : `System` and `Forms`.
 
 ### Registering a new provider
 
