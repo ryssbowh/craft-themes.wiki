@@ -230,7 +230,7 @@ There are 23 types of fields defined by this plugin.
 - UserPhoto : For users only
 - UserEmail : For users only
 - ElementUrl : handles the url for entries/categories/products
-- Missing: Handle all missing fields when they are deleted from the system. Added in 3.1.0
+- Missing: Handle all missing fields when they are deleted from the system. Added in 3.1.0  
 Commerce (added in 3.1.0):
 - AllowedQty
 - Dimensions
