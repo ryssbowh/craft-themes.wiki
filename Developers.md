@@ -145,7 +145,7 @@ Themes::$plugin->layouts->deleteCustom($layout);
 ```
 To render the content block for a custom template, follow the block template precedence described [below](#templating-pro).
 
-### Define new layouts
+### Define new layouts types
 
 This was added in 3.1.0.
 
@@ -156,6 +156,10 @@ Event::on(LayoutService::class, LayoutService::EVENT_REGISTER_TYPES, function (R
     $e->register('my-layout-type', MyLayout::class);
 });
 ```
+### Define new layouts
+
+This was added in 3.1.0.
+
 You may also need to register new available layouts. This is used when layouts are rebuild, any layouts not mentionned in the following event will be deleted :
 
 ```
@@ -166,6 +170,20 @@ Event::on(LayoutService::class, LayoutService::EVENT_AVAILABLE_LAYOUTS, function
         'themeHandle' => $e->themeHandle
     ]);
     $e->layouts[] = $layout;
+});
+```
+
+### Resolve the layout on a web request
+
+This was added in 3.1.0.
+
+The layout associated with the current request is resolved by the system, if you add your own layouts in a custom plugin you may need to change this resolution, there's an event for that :
+
+```
+Event::on(LayoutService::class, LayoutService::EVENT_RESOLVE_REQUEST_LAYOUT, function (ResolveRequestLayoutEvent $e) {
+    //$e->element is the element resolved by Craft for the current request (entry, product, category)
+    //$e->theme is the current theme
+    $e->layout = //Fetch your layout here
 });
 ```
 
