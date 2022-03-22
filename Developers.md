@@ -115,6 +115,8 @@ Templates are created by the system automatically, their types as mentioned in t
 - Users : `user` <del>or `LayoutService::USER_HANDLE`</del> (removed in 3.1.0)
 - Volumes : `volume` <del>or `LayoutService::VOLUME_HANDLE`</del> (removed in 3.1.0)
 - Custom : `custom` <del>or `LayoutService::CUSTOM_HANDLE`</del> (removed in 3.1.0)
+- Products: 'products' (added in 3.1.0)
+- Variants: 'variants' (added in 3.1.0)
 
 ### Custom layouts
 
@@ -145,7 +147,31 @@ To render the content block for a custom template, follow the block template pre
 
 ## Blocks (Pro)
 
-Blocks are provided by a block provider, each provider can define several blocks. This plugin comes with two providers : `System` and `Forms`.  
+Blocks are provided by a block provider, each provider can define several blocks. This plugin comes with two providers : `System` and `Forms`.
+
+### Define new layout types
+
+This was added in 3.1.0.
+
+You can define new layouts by responding to the following event :
+
+```
+Event::on(LayoutService::class, LayoutService::EVENT_REGISTER_TYPES, function (RegisterLayoutTypesEvent $e) {
+    $e->register('my-layout-type', MyLayout::class);
+});
+```
+You may also need to register new available layouts. This is used when layouts are rebuild, any layouts not mentionned in the following event will be deleted :
+
+```
+Event::on(LayoutService::class, LayoutService::EVENT_AVAILABLE_LAYOUTS, function (AvailableLayoutsEvent $e) {
+    $layout = Themes::$plugin->layouts->create([
+        'type' => 'my-layout-type',
+        'elementUid' => $uid,
+        'themeHandle' => $e->themeHandle
+    ]);
+    $e->layouts[] = $layout;
+});
+```
 
 ### Registering a new provider
 
@@ -308,6 +334,8 @@ Event::on(UrlLink::class, FieldDisplayerService::EVENT_REGISTER_FIELD_TARGETS, f
 ```
 
 ### Rebuild layouts in your custom plugin
+
+This was added in 3.1.0.
 
 If you create a custom plugin that registers fields, you will need the layouts rebuilt whenever your plugin is installed/uninstalled, subscribe to the following event to mark your plugin as being related to themes and layouts will be rebuilt automatically :
 
