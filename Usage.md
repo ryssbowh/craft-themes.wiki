@@ -4,16 +4,18 @@ The building of a page is based on the notion of layouts, regions, blocks, view 
 
 **Layouts** are automatically created by the system as you create/delete entry types and anything that can have fields or urls, there are 8 types of layouts :
 
-| Layout type | Associated with | Can have blocks | Can have displays and view modes |
-|-------------|-----------------|-----------------|----------------------------------|
-| Default     |                 | Yes             | No                               |
-| Category    | Category group  | Yes             | Yes                              |
-| Entry       | Entry type      | Yes             | Yes                              |
-| Global      | Global set      | No              | Yes                              |
-| Tag         | Tag group       | No              | Yes                              |
-| User        | User            | No              | Yes                              |
-| Volume      | Volume          | No              | Yes                              |
-| Custom      |                 | Yes             | No                               |
+| Layout type              | Associated with | Can have blocks | Can have displays and view modes |
+|--------------------------|-----------------|-----------------|----------------------------------|
+| Default                  |                 | Yes             | No                               |
+| Category                 | Category group  | Yes             | Yes                              |
+| Entry                    | Entry type      | Yes             | Yes                              |
+| Global                   | Global set      | No              | Yes                              |
+| Tag                      | Tag group       | No              | Yes                              |
+| User                     | User            | No              | Yes                              |
+| Volume                   | Volume          | No              | Yes                              |
+| Custom                   |                 | Yes             | No                               |
+| Product (added in 3.1.0) |                 | Yes             | No                               |
+| Variant (added in 3.1.0) |                 | Yes             | No                               |
 
 Custom layouts will have to be rendered manually in your templates.
 
@@ -63,7 +65,7 @@ On Craft pro you can specify the setting 'HTML Email Template', this template wo
 
 The Menu item Theming -> Blocks allows you to drag and drop blocks into the different regions of your Themes :
 
-![](https://github.com/ryssbowh/craft-themes/blob/a508b401a65f4fb911e620fa07e752f7970162e9/images/blocks.png)
+![blocks](https://github.com/ryssbowh/craft-themes/blob/a508b401a65f4fb911e620fa07e752f7970162e9/images/blocks.png)
 
 Define your blocks for the default layout, from which blocks will be pulled for every layout that doesn't have blocks defined. If you need a different set of blocks for other layouts, you can copy the current layout into another type of layout.
 
@@ -130,7 +132,7 @@ Displays can be grouped together, you can define as many groups as you want. Gro
 
 Some layouts will contain fields that are not Craft fields, they are automatically added by the system, example : "Author" on channels.
 
-Some fields types (Entries, Assets, Users, Categories and Tags) support the display "Rendered as view mode", when this is selected the display of that element's fields will be controlled by the layout associated to that element and the view mode chosen.
+Some fields types (Entries, Assets, Users, Categories, Tags, Products and Variants) support the display "Rendered as view mode", when this is selected the display of that element's fields will be controlled by the layout associated to that element and the view mode chosen.
 
 Available displayers defined by the system :
 
@@ -172,6 +174,14 @@ Available displayers defined by the system :
 | Users         | Default                    | Show firstname/surname/email, link email         |
 | Users         | Rendered (user layout)     | View mode                                        |
 | Users         | Slick Carousel             | View mode, most of slick options                 |
+| Allowed Qty   | Allowed Qty                | Show min, max, labels                            |
+| Dimensions    | Dimensions                 | Unit, show unit, decimals                        |
+| Price         | Price                      | Full price or Sale price                         |
+| Products      | Rendered (product layout)  | View mode                                        |
+| Variants      | Rendered (variant layout)  | View mode                                        |
+| Stock         | Stock                      | Display number or just in/out of stock           |
+| Super Table   | Slick                      | Most of slick options                            |
+| Weight        | Weight                     | Unit, show unit, decimals                        |
 
 ### File displayers
 
