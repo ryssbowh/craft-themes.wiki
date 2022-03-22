@@ -307,6 +307,16 @@ Event::on(UrlLink::class, FieldDisplayerService::EVENT_REGISTER_FIELD_TARGETS, f
 });
 ```
 
+### Rebuild layouts in your custom plugin
+
+If you create a custom plugin that registers fields, you will need the layouts rebuilt whenever your plugin is installed/uninstalled, subscribe to the following event to mark your plugin as being related to themes and layouts will be rebuilt automatically :
+
+```
+Event::on(Themes::class, Themes::EVENT_RELATED_PLUGINS, function (RelatedPluginsEvent $e) {
+    $e->add('my-plugin-handle');
+})
+```
+
 ## Field displayers (Pro)
 
 ### Define a new displayer
