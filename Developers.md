@@ -70,7 +70,10 @@ You could for example create a `themes` folder at the root, and add it as a comp
 ```
 Or you could use the creator command: `craft themes/create/theme name handle [namespace] [className] [folder=themes]`. You would still need to modify your root `composer.json` to reference the `folder` passed to that command.
 
-You can then require your theme as any other package.  
+You can then require your theme as any other package.
+
+:warning: Changes in 3.1.0 :
+The folder is now a Themes setting, this `folder` argument of the above command will default to it.
 
 ### Asset Bundles
 
@@ -102,16 +105,16 @@ You can set a theme manually on the theme registry : `Themes::$plugin->registry-
 
 ## Layouts (Pro)
 
-Templates are created by the system automatically, their types as mentionned in this wiki are as follows :
+Templates are created by the system automatically, their types as mentioned in this wiki are as follows :
 
-- Default : `default` or `LayoutService::DEFAULT_HANDLE`
-- Entry types : `entry` or `LayoutService::ENTRY_HANDLE`
-- Category groups : `category` or `LayoutService::CATEGORY_HANDLE`
-- Global sets : `global` or `LayoutService::GLOBAL_HANDLE`
-- Tag groups : `tag` or `LayoutService::TAG_HANDLE`
-- Users : `user` or `LayoutService::USER_HANDLE`
-- Volumes : `volume` or `LayoutService::VOLUME_HANDLE`
-- Custom : `custom` or `LayoutService::CUSTOM_HANDLE`
+- Default : `default` <del>or `LayoutService::DEFAULT_HANDLE`</del> (removed in 3.1.0)
+- Entry types : `entry` <del>or `LayoutService::ENTRY_HANDLE`</del> (removed in 3.1.0)
+- Category groups : `category` <del>or `LayoutService::CATEGORY_HANDLE`</del> (removed in 3.1.0)
+- Global sets : `global` <del>or `LayoutService::GLOBAL_HANDLE`</del> (removed in 3.1.0)
+- Tag groups : `tag` <del>or `LayoutService::TAG_HANDLE`</del> (removed in 3.1.0)
+- Users : `user` <del>or `LayoutService::USER_HANDLE`</del> (removed in 3.1.0)
+- Volumes : `volume` <del>or `LayoutService::VOLUME_HANDLE`</del> (removed in 3.1.0)
+- Custom : `custom` <del>or `LayoutService::CUSTOM_HANDLE`</del> (removed in 3.1.0)
 
 ### Custom layouts
 
@@ -208,32 +211,43 @@ Themes::$plugin->blocks->save($block);
 
 ## Fields (Pro)
 
-There are 19 types of fields defined by this plugin.
+There are 23 types of fields defined by this plugin.
 
-14 custom fields, created by this plugin, which can have their own displayers :
+18 custom fields, created by this plugin, which can have their own displayers :
 
 - Author : handles the author of an entry
 - File : handles the file of an asset
 - TagTitle : handles the title for a tag
 - Title : handles the title of an entry/category
 - PostDate : handles the postDate attribute for entries
-- DateCreated : handles the dateCreated for all elements
-- DateUpdated : handles the dateUpdated for all elements
+- DateCreated
+- DateUpdated
+- ExpiryDate: Added in 3.1.0 
 - LastLoginDate : For users only
 - UserFirstName : For users only
 - UserLastName : For users only
 - UserUsername : For users only
 - UserPhoto : For users only
 - UserEmail : For users only
-- ElementUrl : handles the url for entries/categories
+- ElementUrl : handles the url for entries/categories/products
+- Missing: Handle all missing fields when they are deleted from the system. Added in 3.1.0
+Commerce (added in 3.1.0):
+- AllowedQty
+- Dimensions
+- Price
+- Sku
+- Stock
+- Variants
+- Weight
 
 And 5 that handle Craft fields, those can't have their own displayers. Their displayers will display the Craft field associated with them :
 
-- CraftField : handles all Craft fields except Matrix and Table
+- CraftField : Handles all Craft fields except Matrix, Table and Super Table
 - Matrix : handles Craft matrix fields
-- MatrixField : handles the fields within a matrix
+- <del>MatrixField : Handles the fields within a matrix</del> deleted in 3.1.0
 - Table : handles Craft table fields
-- TableField : handles the fields within a table field. This transform table fields columns in proper fields
+- TableField : Handles the fields within a table field. This transform table fields columns in proper fields
+- SuperTable: Added in 3.1.0
 
 A field displayer defines how a field is rendered on the front end, each field displayer will handle one type of field. This is controlled by the method `getFieldTarget(): string` which will return either the class of the Craft field this displayer can handle, or the class of the themes field (like `Title`, `Author` etc).
 
@@ -256,8 +270,31 @@ To hook in the backend Vue system, register a js file with a bundle :
 Event::on(CpDisplayController::class, CpDisplayController::EVENT_REGISTER_ASSET_BUNDLES, function (RegisterBundles $event) {
     $event->bundles[] = MyBundle::class;
 });
-```  
-Your javascript must respond to the event `register-fields-components` and add your component and clone function to the `event.detail` variable.
+```
+This bundle should depend on `Ryssbowh\CraftThemes\assets\VueAssets`.
+
+<del>Your javascript must respond to the event `register-fields-components` and add your component and clone function to the `event.detail` variable.</del>
+
+Change in 3.1.0 :
+
+Your javascript must register an object to `window.CraftThemes.fieldComponents` :
+
+```
+import Matrix from './components/Matrix.js'; //Regular Vue component
+
+window.CraftThemes.fieldComponents['matrix'] = {
+    component : Matrix,
+    clone: function (field, app) {
+        let newField = merge({}, field);
+        for (let i in field.types) {
+            for (let j in field.types[i].fields) {
+                newField.types[i].fields[j] = app.config.globalProperties.cloneField(field.types[i].fields[j]);
+            }
+        }
+        return newField;
+    }
+}
+```
 
 Examples [here](https://github.com/ryssbowh/craft-themes/blob/v3/vue/src/fields/main.js)
 
@@ -389,7 +426,7 @@ Event::on(AssetLinkOptions::class, AssetLinkOptions::EVENT_DEFINE_RULES, functio
 }
 ```
 :warning: Options definitions must not fetch layouts/displays/view modes from database, or the installation may fail.  
-:warning: Changing an renderable object (displayer, block etc) options may break its rendering, generally if you modify such options it's safe to assume that you'd also need to write a template for it
+:warning: Changing an renderable object (displayer, block etc) options may break its rendering, generally if you modify such options it's safe to assume that you'd also need to write a template for it.
 
 ### New Vue component
 
@@ -402,15 +439,28 @@ Event::on(CpDisplayController::class, CpDisplayController::REGISTER_ASSET_BUNDLE
 Event::on(CpBlocksController::class, CpBlocksController::REGISTER_ASSET_BUNDLES, function (RegisterBundles $event) {
     $event->bundles[] = MyBundle::class;
 });
-```  
-Your javascript must respond to the event `register-form-fields-components` and add your component `event.detail` variable.
+```
+This bundle should depend on `Ryssbowh\CraftThemes\assets\VueAssets`.
+
+<del>Your javascript must respond to the event `register-form-fields-components` and add your component `event.detail` variable.
 ```
 import MyFieldComponent from './myFieldComponent';
 
 document.addEventListener("register-form-fields-components", function(e) {
     event.details['my-field'] = MyFieldComponent;
 });
+```</del>
+
+Change in 3.1.0 :
+
+Your javascript must register an object to `window.CraftThemes.formFieldComponents` :
+
 ```
+import MyFieldComponent from './myFieldComponent';
+
+window.CraftThemes.formFieldComponents['my-field`] = MyFieldComponent;
+```
+
 You can now use `my-field` as a value for the `field` argument of any field definition. Your component will receive these 4 props :
 ```
 value
@@ -692,6 +742,8 @@ Available variables :
 `craft.themes.current` : Current theme
 
 Array test : `{% if variable is array %}`
+Instance test : `{% if variable is instanceof %}` (Added in 3.1.0)
+Numeric test : `{% if variable is numeric %}` (Added in 3.1.0)
 
 ## Aliases
 
@@ -701,8 +753,8 @@ Array test : `{% if variable is array %}`
 
 And 4 that are not used by the system, but could be useful if you're using a tool (such as webpack, gulp etc) to build your assets :
 
-`@themesWebPath` : Web directory for themes, equivalent to `@root/web/themes`  
-`@themesWeb` : Web url for themes, equivalent to `@web/themes`  
+`@themesWebPath` : Web directory for themes, equivalent to `@root/web/themes` (In 3.1.0 this `themes` is taken from the settings)  
+`@themesWeb` : Web url for themes, equivalent to `@web/themes` (In 3.1.0 this `themes` is taken from the settings)  
 `@themeWebPath` : Web directory for current theme. This is not set if no theme is set.  
 `@themeWeb` : Web url for the current theme. This is not set if no theme is set.
 
@@ -733,7 +785,7 @@ Same idea for file displayers which use the token `{% filedisplayercache %}`.
 Each displayer method `beforeRender()` will be called, even for cached displayers, that can be used if you need to register asset bundles or other things.
 
 The cache can be disabled at field or displayer level by overriding the `FieldInterface::getCanBeCached(): bool` method. Cache is currently disabled on :
-- MatrixField : Cache happens at the Matrix level
+- <del>MatrixField : Cache happens at the Matrix level</del> (Field removed in 3.1.0)
 - TableField : Cache happens at the Table level
 - FileFile and AssetRenderFile : Cache happens at file displayer level
 
