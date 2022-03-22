@@ -160,7 +160,7 @@ Event::on(LayoutService::class, LayoutService::EVENT_REGISTER_TYPES, function (R
 
 This was added in 3.1.0.
 
-You may also need to register new available layouts. This is used when layouts are rebuild, any layouts not mentionned in the following event will be deleted :
+You may also need to register new available layouts. This is used when layouts are rebuilt, you should add to this event every layout you need not deleted, layouts should be created but not saved as the system will create the displays for it automatically, and save the layout :
 
 ```
 Event::on(LayoutService::class, LayoutService::EVENT_AVAILABLE_LAYOUTS, function (AvailableLayoutsEvent $e) {
