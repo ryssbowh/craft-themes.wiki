@@ -272,7 +272,7 @@ Event::on(CpDisplayController::class, CpDisplayController::EVENT_REGISTER_ASSET_
     $event->bundles[] = MyBundle::class;
 });
 ```
-This bundle should depend on `Ryssbowh\CraftThemes\assets\VueAssets`.
+In 3.1.0 this bundle should depend on `Ryssbowh\CraftThemes\assets\VueAssets`.
 
 <del>Your javascript must respond to the event `register-fields-components` and add your component and clone function to the `event.detail` variable.</del>
 
@@ -441,16 +441,16 @@ Event::on(CpBlocksController::class, CpBlocksController::REGISTER_ASSET_BUNDLES,
     $event->bundles[] = MyBundle::class;
 });
 ```
-This bundle should depend on `Ryssbowh\CraftThemes\assets\VueAssets`.
+In 3.1.0 this bundle should depend on `Ryssbowh\CraftThemes\assets\VueAssets`.
 
-<del>Your javascript must respond to the event `register-form-fields-components` and add your component `event.detail` variable.
+<del>Your javascript must respond to the event `register-form-fields-components` and add your component `event.detail` variable.</del>
 ```
-import MyFieldComponent from './myFieldComponent';
+<del>import MyFieldComponent from './myFieldComponent';
 
 document.addEventListener("register-form-fields-components", function(e) {
     event.details['my-field'] = MyFieldComponent;
-});
-```</del>
+});</del>
+```
 
 Change in 3.1.0 :
 
