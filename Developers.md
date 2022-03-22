@@ -742,8 +742,8 @@ Available variables :
 `craft.themes.view` : Theme view service  
 `craft.themes.current` : Current theme
 
-Array test : `{% if variable is array %}`
-Instance test : `{% if variable is instanceof %}` (Added in 3.1.0)
+Array test : `{% if variable is array %}`  
+Instance test : `{% if variable is instanceof %}` (Added in 3.1.0)  
 Numeric test : `{% if variable is numeric %}` (Added in 3.1.0)
 
 ## Aliases
