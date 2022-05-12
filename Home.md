@@ -1,10 +1,12 @@
-Welcome to the Craft themes wiki. This wiki applies to versions 3.x only. You can find some 2.x documentation [here](https://github.com/ryssbowh/craft-themes/blob/v3/README2.md) and 1.x [here](https://github.com/ryssbowh/craft-themes/blob/v3/README1.md)
+Welcome to the Craft themes wiki. This wiki applies to versions 3.x and 4.x only. 3.x applies to Craft 3.x and 4.x to Craft 4.x.
+
+You can find some 2.x documentation [here](https://github.com/ryssbowh/craft-themes/blob/v3/README2.md) and 1.x [here](https://github.com/ryssbowh/craft-themes/blob/v3/README1.md)
 
 ## Installation
 
 :warning: If upgrading from 2.x, please read the breaking changes [below](#update-from-2x-breaking-changes)
 
-- run `composer require ryssbowh/craft-themes:^3.0`
+- run `composer require ryssbowh/craft-themes`
 - Install plugin in control panel
 - Install/Create a theme
 - Add a rule in the settings to load a theme or set a default theme.
