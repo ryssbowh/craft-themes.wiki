@@ -500,14 +500,6 @@ Event::on(CpBlocksController::class, CpBlocksController::REGISTER_ASSET_BUNDLES,
 In 3.1.0 this bundle should depend on `Ryssbowh\CraftThemes\assets\VueAssets`.
 
 <del>Your javascript must respond to the event `register-form-fields-components` and add your component `event.detail` variable.</del>
-<del>```
-import MyFieldComponent from './myFieldComponent';
-
-document.addEventListener("register-form-fields-components", function(e) {
-    event.details['my-field'] = MyFieldComponent;
-});
-```
-</del>
 
 Change in 3.1.0 :
 
